@@ -44,6 +44,12 @@ export default function TunnelingSim() {
     solverRef.current?.setPotential(potential)
   }, [V0, barrierWidth])
 
+  useEffect(() => {
+    const solver = solverRef.current
+    if (solver) resetPacket(solver, k0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [k0])
+
   useAnimationFrame((dt) => {
     const solver = solverRef.current
     if (!solver) return
